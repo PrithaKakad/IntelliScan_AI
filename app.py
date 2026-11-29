@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime
 import time
-
+import requests
 import cv2
 import numpy as np
 import pandas as pd
@@ -128,6 +128,88 @@ enable_xai = st.sidebar.checkbox(
 st.sidebar.divider()
 st.sidebar.caption("YOLO + EigenCAM")
 st.sidebar.caption("Python | PyTorch | Streamlit")
+
+
+# ============================================================
+# METERED TURN CONFIGURATION
+# ============================================================
+
+@st.cache_data(ttl=300)
+def get_metered_ice_servers(domain, api_key):
+    """
+    Retrieve ICE server configuration from Metered.
+
+    Credentials are cached for five minutes to avoid relying
+    on potentially expired TURN credentials for too long.
+    """
+
+    response = requests.get(
+        f"https://{domain}/api/v1/turn/credentials",
+        params={"apiKey": api_key},
+        timeout=15,
+    )
+
+    response.raise_for_status()
+
+    servers = response.json()
+
+    if isinstance(servers, dict):
+        servers = servers.get("iceServers", [])
+
+    if not isinstance(servers, list) or not servers:
+        raise ValueError("Metered returned no ICE servers")
+
+    return servers
+
+
+def get_rtc_configuration():
+    """
+    Use Metered TURN servers when Streamlit secrets are available.
+
+    On a local machine without secrets.toml, use Google's
+    public STUN server instead.
+
+    If Metered is unavailable, fall back to STUN.
+    """
+
+    fallback = {
+        "iceServers": [
+            {
+                "urls": ["stun:stun.l.google.com:19302"]
+            }
+        ]
+    }
+
+    try:
+        # Accessing st.secrets can raise an exception when
+        # no local secrets.toml file exists.
+        secrets = st.secrets
+
+        domain = secrets.get("METERED_DOMAIN", "")
+        api_key = secrets.get("METERED_TURN_API_KEY", "")
+
+        # No Metered credentials: use STUN fallback.
+        if not domain or not api_key:
+            return fallback
+
+        # Retrieve Metered ICE servers.
+        servers = get_metered_ice_servers(
+            domain,
+            api_key,
+        )
+
+        return {
+            "iceServers": servers
+        }
+
+    except Exception as error:
+        # Do not stop the application if Metered is unavailable.
+        print(
+            "Metered TURN unavailable: "
+            f"{type(error).__name__}: {error}"
+        )
+
+        return fallback
 
 
 # ============================================================
@@ -491,13 +573,7 @@ def render_live_camera():
             "video": True,
             "audio": False,
         },
-        rtc_configuration={
-            "iceServers": [
-                {
-                    "urls": ["stun:stun.l.google.com:19302"]
-                }
-            ]
-        },
+        rtc_configuration=get_rtc_configuration(),
         async_processing=True,
     )
 
