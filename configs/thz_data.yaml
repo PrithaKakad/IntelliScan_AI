@@ -1,0 +1,18 @@
+﻿path: D:/IntelliScan_AI/datasets/thz_project/split
+train: images/train
+val: images/val
+test: images/test
+
+nc: 11
+names:
+  0: CK
+  1: CL
+  2: CP
+  3: GA
+  4: KC
+  5: KK
+  6: LW
+  7: MD
+  8: SS
+  9: UNKNOWN
+  10: WB

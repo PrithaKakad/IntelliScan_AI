@@ -1,0 +1,8 @@
+﻿path: D:/IntelliScan_AI/datasets/major_project/concealed_phone.yolov8
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names:
+  0: concealed_phone

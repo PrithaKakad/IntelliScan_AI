@@ -1,0 +1,27 @@
+﻿nc: 11
+
+names:
+  0: CK
+  1: Cigarette Lighter
+  2: Cell Phone
+  3: GA
+  4: KC
+  5: KK
+  6: Leather Wallet
+  7: MD
+  8: SS
+  9: Unknown Object
+  10: Water Bottle
+
+dataset_labels:
+  0: CK
+  1: CL
+  2: CP
+  3: GA
+  4: KC
+  5: KK
+  6: LW
+  7: MD
+  8: SS
+  9: UNKNOWN
+  10: WB

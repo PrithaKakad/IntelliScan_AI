@@ -1,0 +1,67 @@
+﻿==========================================
+PROJECT: thz_project
+SOURCE: D:\THZ_Project\THZ_Project
+==========================================
+
+--- ROOT FILES ---
+
+Name                       Extension  Length
+----                       ---------  ------
+app.py                     .py         26086
+check_annotated_groups.py  .py          1465
+check_boxes.py             .py          1475
+check_real_leakage.py      .py          1109
+convert_to_yolo.py         .py          5388
+diagnose_conversion.py     .py          4665
+evaluate_all_cp_gradcam.py .py          9995
+evaluate_gradcam.py        .py          2749
+evaluate_test.py           .py           855
+find_invalid_object.py     .py          2017
+fix_test_classes.py        .py          3621
+gradcam.py                 .py          9799
+improve_test_balance.py    .py          3787
+inspect_classes.py         .py          2297
+inspect_cp_predictions.py  .py          2868
+inspect_dataset.py         .py          3754
+inspect_groups.py          .py           862
+predict_test.py            .py           616
+split_dataset.py           .py          7339
+thz_data.yaml              .yaml         212
+train.py                   .py          1288
+verify_final_split.py      .py          1794
+yolo11n.pt                 .pt       5613764
+
+
+
+
+--- SOURCE CODE FILES ---
+.\app.py
+.\check_annotated_groups.py
+.\check_boxes.py
+.\check_real_leakage.py
+.\convert_to_yolo.py
+.\diagnose_conversion.py
+.\evaluate_all_cp_gradcam.py
+.\evaluate_gradcam.py
+.\evaluate_test.py
+.\find_invalid_object.py
+.\fix_test_classes.py
+.\gradcam.py
+.\improve_test_balance.py
+.\inspect_classes.py
+.\inspect_cp_predictions.py
+.\inspect_dataset.py
+.\inspect_groups.py
+.\predict_test.py
+.\split_dataset.py
+.\train.py
+.\verify_final_split.py
+
+--- CONFIGURATION FILES ---
+.\thz_data.yaml
+.\runs\detect\thz_yolo11n-2\args.yaml
+
+--- MODEL WEIGHTS ---
+.\yolo11n.pt | 5.35 MB
+.\runs\detect\thz_yolo11n-2\weights\best.pt | 5.21 MB
+.\runs\detect\thz_yolo11n-2\weights\last.pt | 5.21 MB

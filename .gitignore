@@ -1,0 +1,49 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Datasets and generated data
+datasets/
+outputs/
+uploads/
+
+# Local configuration
+.env
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ignore all model weights except the three used by the app
+models/**/*.pt
+!models/major_project/best_model.pt
+!models/major_project/concealed_best_gpu.pt
+!models/thz_project/thz_best.pt
+
+# Ignore generated THz training and prediction outputs
+modules/thz_project/runs/
+modules/thz_project/yolo11n.pt
+
+# Ignore all model weights except deployment models
+models/**/*.pt
+!models/
+!models/major_project/
+!models/thz_project/
+!models/major_project/best_model.pt
+!models/major_project/concealed_best_gpu.pt
+!models/thz_project/thz_best.pt
+
+# Ignore generated training and validation runs
+modules/**/runs/
+
+# Ignore model copies and downloaded base weights inside source projects
+modules/**/models/
+modules/**/yolov8n.pt
+modules/**/yolo11n.pt
+

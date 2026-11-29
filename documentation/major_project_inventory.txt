@@ -1,0 +1,70 @@
+﻿==========================================
+PROJECT: major_project
+SOURCE: C:\Users\hp\Downloads\MajorProject2
+==========================================
+
+--- ROOT FILES ---
+
+Name                   Extension  Length
+----                   ---------  ------
+evaluate.py            .py           806
+evaluate_all.py        .py          4203
+evaluation_results.csv .csv          275
+flowchart                           5031
+project_flowchart.png  .png        66660
+project_flowchart.svg  .svg         5031
+yolov8n.pt             .pt       6549796
+
+
+
+
+--- SOURCE CODE FILES ---
+.\evaluate.py
+.\evaluate_all.py
+.\src\app.py
+.\src\cam_explainer.py
+.\src\check_dataset.py
+.\src\concealed_cam.py
+.\src\detector.py
+.\src\final_webcam.py
+.\src\gradio_app.py
+.\src\integrated_webcam.py
+.\src\integrated_webcam_backup.py
+.\src\main.py
+.\src\resume_concealed.py
+.\src\streamlit_app.py
+.\src\test_cam.py
+.\src\test_concealed_heatmap.py
+.\src\test_concealed_webcam.py
+.\src\test_concealed_xai.py
+.\src\test_detector.py
+.\src\test_gpu_heatmap.py
+.\src\test_visible.py
+.\src\train_concealed.py
+.\src\train_concealed_gpu.py
+.\src\train_visible.py
+
+--- CONFIGURATION FILES ---
+.\dataset\concealed_phone.yolov8\data.yaml
+.\dataset\concealed_phone.yolov8\data_gpu.yaml
+.\dataset\visible_phone.yolov8\data.yaml
+.\runs\concealed_training\yolov8n_30ep\args.yaml
+.\runs\concealed_training_gpu\yolov8n_30ep\args.yaml
+.\runs\detect\results\visible_phone_yolov8n\args.yaml
+.\runs\detect\results\visible_phone_yolov8n-2\args.yaml
+.\runs\detect\results\visible_phone_yolov8n-3\args.yaml
+.\runs\detect\results\visible_phone_yolov8n-4\args.yaml
+.\runs\detect\train\args.yaml
+.\runs\detect\train-2\args.yaml
+.\runs\detect\train-3\args.yaml
+
+--- MODEL WEIGHTS ---
+.\yolov8n.pt | 6.25 MB
+.\models\best.pt | 5.96 MB
+.\runs\concealed_training\yolov8n_30ep\weights\best.pt | 5.93 MB
+.\runs\concealed_training\yolov8n_30ep\weights\last.pt | 5.93 MB
+.\runs\concealed_training_gpu\yolov8n_30ep\weights\best.pt | 6.18 MB
+.\runs\concealed_training_gpu\yolov8n_30ep\weights\last.pt | 6.18 MB
+.\runs\detect\results\visible_phone_yolov8n-3\weights\last.pt | 5.96 MB
+.\runs\detect\train-3\weights\best.pt | 23.33 MB
+.\runs\detect\train-3\weights\last.pt | 23.33 MB
